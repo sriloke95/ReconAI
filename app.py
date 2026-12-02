@@ -116,7 +116,7 @@ with assistant:
             with st.spinner("Investigating…"):
                 try:
                     index = policy_index(semantic)
-                except (OSError, RuntimeError, ValueError) as error:
+                except (ImportError, OSError, RuntimeError, ValueError) as error:
                     st.warning(f"Semantic index unavailable. Using local keyword retrieval. {error}")
                     index = policy_index(False)
                 result = build_agent(path, index, model.strip() or None).invoke({"question": question})
