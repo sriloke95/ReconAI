@@ -1,8 +1,19 @@
 # ReconAI
 
-ReconAI is a local financial reconciliation workspace. It compares bank and ledger CSVs, proposes one-to-one matches, flags exceptions, and answers investigation questions using SQLite results and cited synthetic policies.
+**[Open the live ReconAI demo](https://reconai-qluf.onrender.com/)** · No installation or files required
 
-## Run on Windows
+ReconAI compares a bank statement with a company's accounting records (the general ledger). It suggests which transactions belong together and flags entries that need review, such as possible duplicates, missing matches, or differences in amount.
+
+## Try the live demo
+
+Use the built-in sample data on the public site. Keep real bank statements and confidential records off the hosted demo.
+
+1. Select **Run synthetic demo** in the sidebar to load fictional bank and ledger transactions.
+2. Open **Overview** to see how many transactions matched and how many rows need review.
+3. In **Transactions**, inspect the suggested matches and flagged entries. For example, a bank payment without a ledger match may simply have been recorded on a different day.
+4. Open **Investigation** and ask **How many duplicates?** to check the current results. Then ask **What is the policy for reviewing amount discrepancies?** to see an answer with citations from the sample policies.
+
+## Run locally on Windows
 
 Use Python 3.12. With Python 3.12 already installed, run these commands from the project folder in PowerShell.
 
@@ -12,7 +23,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-If using the project-local environment already created during development, start with the last command. Open [ReconAI](http://127.0.0.1:8501), select **Run synthetic demo**, and open **Investigation**. Try **How many duplicates?** and **What is the policy for reviewing amount discrepancies?**
+If the environment is already set up, run only the last command. Open [ReconAI locally](http://127.0.0.1:8501) and follow the demo steps above, or upload a bank CSV and a ledger CSV and select **Reconcile uploads**. See the [CSV requirements](#csv-requirements) below.
 
 To recreate the project-local environment with uv instead of using a system Python installation, run:
 
@@ -42,7 +53,7 @@ $env:HF_HOME = "$PWD\artifacts\hf-cache"
 
 Open [FastAPI interactive docs](http://127.0.0.1:8000/docs). Use `GET /health`, `POST /demo` or `POST /reconcile` with multipart files named `bank` and `ledger`. The Streamlit app and the API call the same reconciliation service. Streamlit owns its per-run SQLite snapshot and investigation history.
 
-## Input contract
+## CSV requirements
 
 Each CSV must contain `id,date,amount,currency,description,reference`. IDs must be unique within each source and are read as text. Dates use ISO 8601 and normalize to UTC date. Supply signed amounts with up to two decimal places in INR, USD, EUR or GBP. Use a consistent sign convention across sources. Descriptions and references can be empty. Each file is limited to 2 MiB and 5,000 rows. Dense candidate searches can require smaller date batches.
 
