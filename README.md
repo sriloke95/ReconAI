@@ -8,10 +8,23 @@ ReconAI compares a bank statement with a company's accounting records (the gener
 
 Use the built-in sample data on the public site. Keep real bank statements and confidential records off the hosted demo.
 
-1. Select **Run synthetic demo** in the sidebar to load fictional bank and ledger transactions.
-2. Open **Overview** to see how many transactions matched and how many rows need review.
-3. In **Transactions**, inspect the suggested matches and flagged entries. For example, a bank payment without a ledger match may simply have been recorded on a different day.
-4. Open **Investigation** and ask **How many duplicates?** to check the current results. Then ask **What is the policy for reviewing amount discrepancies?** to see an answer with citations from the sample policies.
+### 1. Run the demo and check the overview
+
+Select **Run synthetic demo** in the sidebar. In the example below, ReconAI compared 240 bank rows with 220 ledger rows. It proposed 180 matched pairs and flagged 130 individual rows for review.
+
+![ReconAI Overview showing matching methods and reasons for review](docs/screenshots/overview.png)
+
+### 2. Inspect a match
+
+Open **Transactions** and compare the first two rows. B100 and L100 have the same amount. B102 and L102 matched by reference, but `delta_cents` is negative, meaning the bank amount is lower. Scroll down to **Review flags** to filter by issue type.
+
+![Transactions tab showing proposed bank and ledger pairs in the Matches table](docs/screenshots/transactions.png)
+
+### 3. Ask about the results
+
+Open **Investigation** and ask **How many duplicates?** The assistant found 20 in this demo run. To try a policy question, ask **What is the policy for reviewing amount discrepancies?** and check the cited sample policies.
+
+![Investigation showing the duplicate count of 20 and the supporting query result](docs/screenshots/investigation.png)
 
 ## Run locally on Windows
 
